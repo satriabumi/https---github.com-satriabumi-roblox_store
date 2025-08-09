@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robux Store - Home</title>
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/home.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="home.html">
+          <span class="brand-badge"></span>
+          DUKGENG STORE
+        </a>
+        <nav class="nav" id="nav">
+          <a href="home.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="market.html">Market</a>
+          <a href="#" id="openSignIn">Sign In</a>
+        </nav>
+        <div class="nav-right">
+          <a class="cart-indicator" href="#">
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </a>
+          <button class="menu-btn" id="menuBtn">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-left">
+          <span class="badge shadow-brutal">Robux Store</span>
+          <h1 class="headline mt-16">Top Up Robux Aman, Cepat, dan Murah</h1>
+          <p class="subhead mt-8">Dapatkan Robux orisinal dengan harga bersaing. Proses instan, panduan jelas, dan dukungan pelanggan responsif.</p>
+          <div class="hero-cta">
+            <a href="market.html" class="btn btn-primary shadow-brutal">Beli Robux</a>
+            <a href="#how" class="btn btn-ghost shadow-brutal">Cara Order</a>
+          </div>
+
+          <div class="grid grid-3 mt-24">
+            <div class="stat">
+              <span>⚡</span>
+              <div>
+                <div class="card-title">Proses Instan</div>
+                <div class="help">Otomatis setelah pembayaran</div>
+              </div>
+            </div>
+            <div class="stat">
+              <span>🛡️</span>
+              <div>
+                <div class="card-title">Akun Aman</div>
+                <div class="help">Metode resmi & tepercaya</div>
+              </div>
+            </div>
+            <div class="stat">
+              <span>💬</span>
+              <div>
+                <div class="card-title">Support 7x24</div>
+                <div class="help">Kami siap bantu kapan pun</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="poster">Poster Store (Promo, Pengumuman, dll)</div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2 class="section-title">Cara Order</h2>
+        <p class="section-subtitle">3 langkah mudah untuk mendapatkan Robux Anda</p>
+        <div class="grid grid-3 mt-16">
+          <div class="card feature-card">
+            <div class="icon">1</div>
+            <h3 class="card-title mt-16">Pilih Paket</h3>
+            <p class="card-body">Buka halaman Market lalu pilih jumlah Robux yang diinginkan.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="icon">2</div>
+            <h3 class="card-title mt-16">Isi Detail</h3>
+            <p class="card-body">Masukkan Username Roblox dan metode pembayaran.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="icon">3</div>
+            <h3 class="card-title mt-16">Bayar & Terima</h3>
+            <p class="card-body">Selesaikan pembayaran, Robux otomatis masuk.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="card surface">
+          <div class="card-header">
+            <div class="card-title">Kenapa pilih kami?</div>
+            <span class="pill">Ribuan transaksi</span>
+          </div>
+          <p class="mt-16">Harga bersaing, aman, dan cepat. Tim support responsif dan panduan order yang jelas.</p>
+          <div class="grid grid-4 mt-16">
+            <div class="pill">Garansi transaksi</div>
+            <div class="pill">Pembayaran lokal</div>
+            <div class="pill">Promo berkala</div>
+            <div class="pill">Komunitas aktif</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="brand"><span class="brand-badge"></span>DUKGENG STORE</div>
+        <div class="footer-links">
+          <a href="#">Kebijakan</a>
+          <a href="#">Syarat</a>
+          <a href="#">Bantuan</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" style="display:none;">Ditambahkan ke keranjang</div>
+
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+        <div class="modal-header">
+          <div class="modal-title" id="signin-title">Sign In</div>
+          <button class="modal-close" data-close>✕</button>
+        </div>
+        <form id="signinForm" class="mt-16" novalidate>
+          <label for="signin-email">Email</label>
+          <input id="signin-email" type="email" placeholder="kamu@gmail.com" required />
+          <div class="mt-16">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" type="password" placeholder="Password" required />
+          </div>
+          <div class="modal-actions mt-16">
+            <button type="submit" class="btn btn-primary shadow-brutal">Masuk</button>
+            <div class="modal-footer">Belum punya akun? <a href="register.html"><u>Register</u></a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script/main.js"></script>
+    <script src="script/home.js"></script>
+  </body>
+  </html>
+
+

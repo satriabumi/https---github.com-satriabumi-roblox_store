@@ -1,0 +1,15 @@
+/* About page specific styles */
+
+.about-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+.about-hero .poster { min-height: 240px; background: linear-gradient(135deg, #eef8ff 0%, #ffe5ec 100%); border: var(--border); border-radius: 16px; display: grid; place-items: center; font-weight: 900; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #111111; }
+
+.timeline { display: grid; gap: 12px; }
+.timeline-item { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; }
+.timeline-item .dot { width: 20px; height: 20px; border: var(--border); border-radius: 9999px; background: var(--color-secondary); }
+
+@media (max-width: 960px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 1fr; }
+}
+
+

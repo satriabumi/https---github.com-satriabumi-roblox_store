@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robux Store - About</title>
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/about.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="home.html">
+          <span class="brand-badge"></span>
+          DUKGENG STORE
+        </a>
+        <nav class="nav" id="nav">
+          <a href="home.html">Home</a>
+          <a href="about.html" class="active">About</a>
+          <a href="market.html">Market</a>
+          <a href="#" id="openSignIn">Sign In</a>
+        </nav>
+        <div class="nav-right">
+          <div class="cart-indicator"><span>Cart</span><span class="cart-count" id="cartCount">0</span></div>
+          <button class="menu-btn" id="menuBtn">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="about-hero">
+        <div>
+          <span class="badge shadow-brutal">Tentang Kami</span>
+          <h1 class="section-title">Top Up Robux dengan Pengalaman Terbaik</h1>
+          <p class="section-subtitle">Kami fokus pada kecepatan, keamanan, dan harga adil. Komunitas gamer Indonesia menjadi prioritas kami.</p>
+        </div>
+        <div class="poster">[ Foto tim ]</div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Perjalanan</h2>
+        <div class="timeline mt-16">
+          <div class="timeline-item card">
+            <div class="dot"></div>
+            <div>
+              <div class="card-title">2023 - Mulai beroperasi</div>
+              <p>Melayani top up Robux skala kecil, memprioritaskan pengalaman pengguna.</p>
+            </div>
+          </div>
+          <div class="timeline-item card">
+            <div class="dot"></div>
+            <div>
+              <div class="card-title">2024 - Bertumbuh</div>
+              <p>Menambah metode pembayaran lokal dan otomasi proses.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Nilai Kami</div>
+          </div>
+          <div class="grid grid-3 mt-16">
+            <div class="card"><strong>Transparansi</strong><p class="mt-8">Harga jelas tanpa biaya tersembunyi.</p></div>
+            <div class="card"><strong>Kecepatan</strong><p class="mt-8">Proses instan setelah pembayaran.</p></div>
+            <div class="card"><strong>Dukungan</strong><p class="mt-8">Bantuan ramah dan responsif.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="brand"><span class="brand-badge"></span>DUKGENG STORE</div>
+        <div class="footer-links">
+          <a href="#">Kebijakan</a>
+          <a href="#">Syarat</a>
+          <a href="#">Bantuan</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+        <div class="modal-header">
+          <div class="modal-title" id="signin-title">Sign In</div>
+          <button class="modal-close" data-close>✕</button>
+        </div>
+        <form id="signinForm" class="mt-16" novalidate>
+          <label for="signin-email">Email</label>
+          <input id="signin-email" type="email" placeholder="email@contoh.com" required />
+          <div class="mt-16">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" type="password" placeholder="Password" required />
+          </div>
+          <div class="modal-actions mt-16">
+            <button type="submit" class="btn btn-primary shadow-brutal">Masuk</button>
+            <div class="modal-footer">Belum punya akun? <a href="register.html"><u>Register</u></a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script/main.js"></script>
+    <script src="script/about.js"></script>
+  </body>
+  </html>
+
+

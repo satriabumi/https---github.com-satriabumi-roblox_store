@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robux Store - Market</title>
+    <link rel="stylesheet" href="style/main.css" />
+    <link rel="stylesheet" href="style/market.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="home.html">
+          <span class="brand-badge"></span>
+          DUKGENG STORE
+        </a>
+        <nav class="nav" id="nav">
+          <a href="home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="market.html" class="active">Market</a>
+          <a href="#" id="openSignIn">Sign In</a>
+        </nav>
+        <div class="nav-right">
+          <div class="cart-indicator"><span>Cart</span><span class="cart-count" id="cartCount">0</span></div>
+          <button class="menu-btn" id="menuBtn">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section>
+        <h1 class="section-title mt-0">Paket Robux</h1>
+        <p class="section-subtitle">Pilih paket yang sesuai. Semua harga termasuk pajak.</p>
+
+        <div class="segment mt-16">
+          <div class="toolbar">
+            <div class="filters">
+              <select id="sortSelect" class="shadow-brutal">
+                <option value="popular">Paling populer</option>
+                <option value="price-asc">Harga termurah</option>
+                <option value="price-desc">Harga termahal</option>
+              </select>
+              <select id="typeSelect" class="shadow-brutal">
+                <option value="all">Semua tipe</option>
+                <option value="direct">Top Up Langsung</option>
+                <option value="gift">Gift Card</option>
+              </select>
+            </div>
+            <input id="searchInput" class="search-box" type="text" placeholder="Cari paket..." />
+          </div>
+        </div>
+
+        <div id="products" class="grid grid-4 mt-16"></div>
+      </section>
+
+      <section>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">FAQ Singkat</div>
+          </div>
+          <div class="mt-16" id="faq">
+            <details class="card">
+              <summary><strong>Apakah aman?</strong></summary>
+              <p class="mt-8">Ya. Proses melalui metode resmi dan tidak meminta password.</p>
+            </details>
+            <details class="card">
+              <summary><strong>Berapa lama prosesnya?</strong></summary>
+              <p class="mt-8">Biasanya instan setelah pembayaran terkonfirmasi.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="brand"><span class="brand-badge"></span>DUKGENG STORE</div>
+        <div class="footer-links">
+          <a href="#">Kebijakan</a>
+          <a href="#">Syarat</a>
+          <a href="#">Bantuan</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" style="display:none;">Ditambahkan ke keranjang</div>
+
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+        <div class="modal-header">
+          <div class="modal-title" id="signin-title">Sign In</div>
+          <button class="modal-close" data-close>✕</button>
+        </div>
+        <form id="signinForm" class="mt-16" novalidate>
+          <label for="signin-email">Email</label>
+          <input id="signin-email" type="email" placeholder="email@contoh.com" required />
+          <div class="mt-16">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" type="password" placeholder="Password" required />
+          </div>
+          <div class="modal-actions mt-16">
+            <button type="submit" class="btn btn-primary shadow-brutal">Masuk</button>
+            <div class="modal-footer">Belum punya akun? <a href="register.html"><u>Register</u></a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script/main.js"></script>
+    <script src="script/market.js"></script>
+  </body>
+  </html>
+
+

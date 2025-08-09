@@ -1,0 +1,30 @@
+/* Market page specific styles */
+
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+}
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-box { width: 280px; max-width: 100%; padding: 12px; border: var(--border); border-radius: 12px; background: #fff; font-weight: 700; }
+
+.product-card .thumb { height: 140px; background: linear-gradient(135deg, #e5faff 0%, #ffe5ec 100%); border: var(--border); border-radius: 12px; display: grid; place-items: center; font-weight: 900; }
+.product-card .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.product-card .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+/* inline tags under price */
+.tags-inline { font-weight: 900; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
+.tag-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border: var(--border); border-radius: 9999px; background: #fff;
+  box-shadow: 4px 4px 0 0 #111111; font-weight: 900; font-size: 12px;
+}
+.tag-topup { background: #e6ffb3; }
+.tag-popular { background: #ffe680; }
+
+.segment {
+  padding: 12px; border: var(--border); border-radius: 16px; background: linear-gradient(135deg, #ffffff 0%, #fff4d7 100%); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #111111;
+}
+
+@media (max-width: 960px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+}
+
+
