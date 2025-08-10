@@ -134,22 +134,6 @@
   color: #ffffff;
 }
 
-/* Add subtle animation to the dropdown container */
-.filters {
-  animation: filtersSlideIn 0.6s ease-out;
-}
-
-@keyframes filtersSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .product-card .thumb { 
   height: 140px; 
   background: linear-gradient(135deg, #e5faff 0%, #ffe5ec 50%, #f0f9ff 100%); 
