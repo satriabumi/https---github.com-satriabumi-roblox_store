@@ -1,30 +1,274 @@
 /* Market page specific styles */
 
 .toolbar {
-  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 12px; 
+  align-items: center; 
+  justify-content: space-between;
 }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.search-box { width: 280px; max-width: 100%; padding: 12px; border: var(--border); border-radius: 12px; background: #fff; font-weight: 700; }
+.filters { 
+  display: flex; 
+  gap: 12px; 
+  flex-wrap: wrap; 
+}
 
-.product-card .thumb { height: 140px; background: linear-gradient(135deg, #e5faff 0%, #ffe5ec 100%); border: var(--border); border-radius: 12px; display: grid; place-items: center; font-weight: 900; }
-.product-card .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.product-card .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-/* inline tags under price */
-.tags-inline { font-weight: 900; color: var(--color-text); display: flex; align-items: center; gap: 8px; }
-.tag-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 10px; border: var(--border); border-radius: 9999px; background: #fff;
-  box-shadow: 4px 4px 0 0 #111111; font-weight: 900; font-size: 12px;
+/* Add icons and labels for better UX */
+.filters::before {
+  content: '🎯 Filter:';
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  color: var(--color-muted);
+  font-size: 14px;
+  white-space: nowrap;
 }
-.tag-topup { background: #e6ffb3; }
-.tag-popular { background: #ffe680; }
+
+.search-box { 
+  width: 280px; 
+  max-width: 100%; 
+  padding: 12px; 
+  border: var(--border); 
+  border-radius: 12px; 
+  background: #fff; 
+  font-weight: 700; 
+}
+
+/* Enhanced Dropdown Styling */
+.filters select {
+  min-width: 180px;
+  padding: 12px 16px;
+  padding-right: 48px;
+  border: var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ff3d2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px 20px;
+}
+
+.filters select:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 8px 0 0 #111111;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: var(--color-accent);
+}
+
+.filters select:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 194, 255, 0.3);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #dbeafe 0%, #ffffff 100%);
+}
+
+.filters select:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 0 #111111;
+}
+
+/* Style the first select (sortSelect) with special colors */
+#sortSelect {
+  background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%);
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6h18l-2 9H5L3 6z'/><path d='M3 6H1'/><path d='M8 21l4-7 4 7'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ff3d2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 12px center, right 12px center;
+  background-size: 16px 16px, 20px 20px;
+  padding-left: 36px;
+}
+
+#sortSelect:hover {
+  background: linear-gradient(135deg, #fde68a 0%, #fef3c7 100%);
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6h18l-2 9H5L3 6z'/><path d='M3 6H1'/><path d='M8 21l4-7 4 7'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ff3d2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 12px center, right 12px center;
+  background-size: 16px 16px, 20px 20px;
+}
+
+/* Style the second select (typeSelect) with different colors */
+#typeSelect {
+  background: linear-gradient(135deg, #dcfce7 0%, #ffffff 100%);
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'/><path d='M7 8h10'/><path d='M7 12h7'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ff3d2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 12px center, right 12px center;
+  background-size: 16px 16px, 20px 20px;
+  padding-left: 36px;
+}
+
+#typeSelect:hover {
+  background: linear-gradient(135deg, #bbf7d0 0%, #dcfce7 100%);
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'/><path d='M7 8h10'/><path d='M7 12h7'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ff3d2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left 12px center, right 12px center;
+  background-size: 16px 16px, 20px 20px;
+}
+
+/* Enhanced dropdown options styling */
+.filters select option {
+  padding: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: #ffffff;
+}
+
+.filters select option:hover,
+.filters select option:checked {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #00b4d8 100%);
+  color: #ffffff;
+}
+
+/* Add subtle animation to the dropdown container */
+.filters {
+  animation: filtersSlideIn 0.6s ease-out;
+}
+
+@keyframes filtersSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card .thumb { 
+  height: 140px; 
+  background: linear-gradient(135deg, #e5faff 0%, #ffe5ec 50%, #f0f9ff 100%); 
+  border: var(--border); 
+  border-radius: 12px;
+  display: grid; 
+  place-items: center; 
+  font-weight: 900;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.product-card .thumb::before {
+  font-size: 48px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+}
+
+.product-card:hover .thumb {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #dbeafe 0%, #fce7f3 50%, #e0f2fe 100%);
+}
+
+.product-card .meta { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 12px; 
+}
+
+.product-card .tags { 
+  display: flex; 
+  gap: 8px; 
+  flex-wrap: wrap; 
+}
+
+/* inline tags under price */
+.tags-inline { 
+  font-weight: 900; 
+  color: var(--color-text); 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; }
+  
+.tag-badge {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px;
+  padding: 6px 10px; 
+  border: var(--border); 
+  border-radius: 9999px; 
+  background: #fff;
+  box-shadow: 4px 4px 0 0 #111111; 
+  font-weight: 900; 
+  font-size: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tag-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 0 #111111;
+}
+
+.tag-topup { 
+  background: linear-gradient(135deg, #e6ffb3 0%, #d4f8c4 100%); 
+}
+
+.tag-topup:hover {
+  background: linear-gradient(135deg, #d4f8c4 0%, #e6ffb3 100%);
+}
+
+.tag-popular { 
+  background: linear-gradient(135deg, #ffe680 0%, #ffd93d 100%); 
+}
+
+.tag-popular:hover {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffe680 100%);
+}
 
 .segment {
-  padding: 12px; border: var(--border); border-radius: 16px; background: linear-gradient(135deg, #ffffff 0%, #fff4d7 100%); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #111111;
+  padding: 16px; 
+  border: var(--border); 
+  border-radius: 16px; 
+  background: #ffffff; 
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 #111111;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.segment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff3d2e 0%, #00c2ff 50%, #fee440 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.segment:hover::before {
+  opacity: 1;
+}
+
+.segment:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 10px 0 0 #111111;
 }
 
 @media (max-width: 960px) {
-  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar { flex-direction: column; 
+    align-items: stretch; }
 }
 
 
